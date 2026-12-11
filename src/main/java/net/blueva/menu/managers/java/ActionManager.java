@@ -206,15 +206,18 @@ public class ActionManager {
     }
 
     private static boolean isBungeeEnabled() {
-        try {
-            return Bukkit.spigot().getConfig().getBoolean("settings.bungeecord");
-        } catch (Exception ex) {
-            return false;
-        }
+        // Read from the files: Paper 26.4 removed Bukkit.spigot().getConfig() and keeps this in its own config.
+        return isEnabledIn("config/paper-global.yml", "proxies.bungee-cord.enabled")
+                || isEnabledIn("spigot.yml", "settings.bungeecord");
+    }
+
+    private static boolean isEnabledIn(String fileName, String path) {
+        File file = new File(fileName);
+        return file.isFile() && YamlConfiguration.loadConfiguration(file).getBoolean(path, false);
     }
 
     private static boolean isVelocityEnabled() {
-        File paperGlobal = new File("paper-global.yml");
+        File paperGlobal = new File("config/paper-global.yml");
         if (paperGlobal.isFile()) {
             YamlConfiguration config = YamlConfiguration.loadConfiguration(paperGlobal);
             if (config.getBoolean("proxies.velocity.enabled", false)) {
