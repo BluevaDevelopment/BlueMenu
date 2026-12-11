@@ -1,6 +1,7 @@
 package net.blueva.menu.utils;
 
 import me.clip.placeholderapi.PlaceholderAPI;
+import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
@@ -62,7 +63,13 @@ public class MessagesUtil {
     public static void sendMessage(CommandSender sender, String text) {
         if(sender instanceof Player player) {
             Component component = formatComponent(player, text);
-            Main.getPlugin().adventure().sender(sender).sendMessage(component);
+            // Paper players are Adventure audiences themselves; the Bukkit adapter silently
+            // drops messages there, so it is only the fallback for Spigot.
+            if (sender instanceof Audience audience) {
+                audience.sendMessage(component);
+            } else {
+                Main.getPlugin().adventure().sender(sender).sendMessage(component);
+            }
         } else {
             // For console, convert to legacy
             sender.sendMessage(format(null, text));

@@ -5,6 +5,12 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # The Bukkit adapter used on Spigot is not binary compatible with Adventure 5.
+      - dependency-name: "net.kyori:adventure-api"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "net.kyori:adventure-text-minimessage"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: build
 

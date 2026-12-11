@@ -13,18 +13,18 @@
     <description>GUI menu plugin for Spigot with Java and Bedrock support</description>
 
     <properties>
-        <revision>1.5.0</revision>
-        <!-- 21: adventure-api and nexo ship Java 21 class files, and adventure is shaded in -->
+        <revision>1.7.0</revision>
+        <!-- 21: nexo ships Java 21 class files -->
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- Dependency versions -->
-        <spigot.version>1.21.10-R0.1-SNAPSHOT</spigot.version>
+        <spigot.version>26.4-R0.1-SNAPSHOT</spigot.version>
         <placeholderapi.version>2.12.3</placeholderapi.version>
         <geyser.version>2.8.3-SNAPSHOT</geyser.version>
         <floodgate.version>2.2.4-SNAPSHOT</floodgate.version>
         <boosted-yaml.version>1.3.7</boosted-yaml.version>
-        <adventure.version>5.2.0</adventure.version>
+        <adventure.version>4.26.1</adventure.version>
         <adventure-platform.version>4.4.1</adventure-platform.version>
         <anvilgui.version>1.10.10-SNAPSHOT</anvilgui.version>
         <fastinv.version>3.1.2</fastinv.version>
@@ -142,20 +142,20 @@
             <version>${boosted-yaml.version}</version>
         </dependency>
 
-        <!-- Adventure. api/minimessage are shaded: they are not on Maven Central at this version -->
+        <!-- Adventure is provided: Paper ships it and Spigot downloads it through plugin.yml.
+             Keep it on 4.x: the Bukkit adapter is not binary compatible with Adventure 5. -->
         <dependency>
             <groupId>net.kyori</groupId>
             <artifactId>adventure-api</artifactId>
             <version>${adventure.version}</version>
-            <scope>compile</scope>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>net.kyori</groupId>
             <artifactId>adventure-text-minimessage</artifactId>
             <version>${adventure.version}</version>
-            <scope>compile</scope>
+            <scope>provided</scope>
         </dependency>
-        <!-- provided: Paper already ships this bridge at runtime -->
         <dependency>
             <groupId>net.kyori</groupId>
             <artifactId>adventure-platform-bukkit</artifactId>
@@ -328,10 +328,6 @@
                                     <include>org.java-websocket:Java-WebSocket</include>
                                     <include>com.zaxxer:HikariCP</include>
                                     <include>com.mysql:mysql-connector-j</include>
-                                    <include>net.kyori:adventure-api</include>
-                                    <include>net.kyori:adventure-text-minimessage</include>
-                                    <include>net.kyori:examination-api</include>
-                                    <include>net.kyori:examination-string</include>
                                 </includes>
                             </artifactSet>
                             <relocations>

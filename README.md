@@ -7,10 +7,10 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-1.5.0-blue">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.7.0-blue">
   <img alt="Java" src="https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white">
   <img alt="Build" src="https://img.shields.io/badge/build-Maven-C71A36?logo=apachemaven&logoColor=white">
-  <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-1.21+-62B47A">
+  <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-1.21%20--%2026.4-62B47A">
   <img alt="Bedrock" src="https://img.shields.io/badge/Bedrock-Floodgate%2FGeyser-6EE7B7">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-green">
 </p>
@@ -55,7 +55,7 @@ src/main/java/net/blueva/menu/
 | Component | Version |
 |---|---|
 | Java | 21+ |
-| Server | Spigot/Paper 1.21+ |
+| Server | Spigot/Paper 1.21 to 26.4 |
 | Optional | [GeyserMC](https://geysermc.org/) with [Floodgate](https://geysermc.org/wiki/floodgate/) for Bedrock menus |
 | Optional | [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) |
 | Optional | ItemsAdder, Oraxen or Nexo for custom items |
@@ -85,7 +85,7 @@ All commands live under `/bluemenu`, aliased as `/bm`, `/menu` and `/menus`.
 mvn clean package
 ```
 
-The JAR is produced at `target/BlueMenu-1.5.0.jar`.
+The JAR is produced at `target/BlueMenu-1.7.0.jar`.
 
 ## Authors
 
